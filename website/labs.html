@@ -13,10 +13,21 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="grid-beams" aria-hidden="true">
+    <div class="beam-x" style="top:24%;"></div>
+    <div class="beam-x b2"></div>
+    <div class="beam-y" style="left:22%;"></div>
+    <div class="beam-y b2"></div>
+  </div>
   <div id="bootLoader">
-    <img src="/logo.png" alt="Deotix Logo" width="46" height="46" class="boot-logo" />
+    <div class="orbit-stage">
+      <div class="orbit-ring outer"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring inner"></div>
+      <img src="/logo.png" alt="Deotix Logo" width="44" height="44" class="boot-logo" />
+    </div>
     <div class="boot-bar"></div>
-    <div class="boot-txt">DEOTIX // LABS CONTROL NODE</div>
+    <div class="boot-txt">DEOTIX // LABS CONTROL NODE &amp; MCP</div>
   </div>
   <div id="topBar" class="top-bar"></div>
 
@@ -69,8 +80,11 @@
         </div>
       </div>
       <div class="cell">
-        <span class="lbl">App Version</span>
-        <span class="val-sm" id="cVersion">v26.12.25</span>
+        <span class="lbl">MCP Server (Always On)</span>
+        <div class="copy-row">
+          <span class="val-sm" id="cMcp"><span class="live-dot"></span>CONNECTED (6 TOOLS)</span>
+          <button class="btn" type="button" id="copyMcpBtn">Copy</button>
+        </div>
       </div>
     </section>
 

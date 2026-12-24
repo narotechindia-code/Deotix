@@ -17,10 +17,21 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="grid-beams" aria-hidden="true">
+    <div class="beam-x" style="top:28%;"></div>
+    <div class="beam-x b2"></div>
+    <div class="beam-y" style="left:26%;"></div>
+    <div class="beam-y b2"></div>
+  </div>
   <div id="bootLoader">
-    <img src="/logo.png" alt="Deotix Logo" width="46" height="46" class="boot-logo" />
+    <div class="orbit-stage">
+      <div class="orbit-ring outer"></div>
+      <div class="orbit-ring"></div>
+      <div class="orbit-ring inner"></div>
+      <img src="/logo.png" alt="Deotix Logo" width="44" height="44" class="boot-logo" />
+    </div>
     <div class="boot-bar"></div>
-    <div class="boot-txt">DEOTIX // INITIALIZING LOCAL NODE</div>
+    <div class="boot-txt">DEOTIX // INITIALIZING LOCAL NODE &amp; MCP</div>
   </div>
 
   <header class="header">
@@ -66,22 +77,23 @@
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit-halo"></div>
           <img src="/logo.png" alt="Deotix Mark" width="280" height="280" class="hero-logo-3d" />
         </div>
       </div>
 
       <div class="stats-strip">
         <div class="stat-cell">
-          <span class="stat-lbl">Local Gateway Status</span>
-          <span class="stat-val" id="homeNodeStatus"><span class="live-dot"></span>LOCAL ACTIVE</span>
+          <span class="stat-lbl">MCP Server Status</span>
+          <span class="stat-val" id="homeMcpStatus"><span class="live-dot"></span>MCP ALWAYS ON (6 TOOLS)</span>
         </div>
         <div class="stat-cell">
           <span class="stat-lbl">Upstream Compute</span>
           <span class="stat-val" id="homeUpstream">BYO-COLAB MCP</span>
         </div>
         <div class="stat-cell">
-          <span class="stat-lbl">OpenAI Endpoint</span>
-          <span class="stat-val val-sm">http://127.0.0.1:8787/v1</span>
+          <span class="stat-lbl">MCP &amp; OpenAI Endpoints</span>
+          <span class="stat-val val-sm">http://127.0.0.1:8787/mcp &amp; /v1</span>
         </div>
       </div>
     </section>

@@ -69,6 +69,8 @@
         const d = await r.json();
         const upEl = document.getElementById('homeUpstream');
         if (upEl) upEl.textContent = d.upstream_url ? d.upstream_url : 'BYO-COLAB MCP';
+        const mcpEl = document.getElementById('homeMcpStatus');
+        if (mcpEl) mcpEl.innerHTML = `<span class="live-dot"></span>MCP ONLINE (${d.mcp_tools || 6} TOOLS)`;
         const verEl = document.getElementById('pkgVersion');
         if (verEl && d.version) verEl.textContent = `v${d.version}`;
       }
@@ -136,7 +138,8 @@
 
       document.getElementById('cUpstream').textContent = d.upstream_url || 'Not Configured (Connect via MCP or below)';
       document.getElementById('cActive').textContent = d.active || '-';
-      document.getElementById('cVersion').textContent = `v${d.version || '26.12.25'}`;
+      const mcpEl = document.getElementById('cMcp');
+      if (mcpEl) mcpEl.innerHTML = `<span class="live-dot"></span>CONNECTED (${d.mcp_tools || 6} TOOLS)`;
       document.getElementById('upstreamStatus').textContent = d.upstream_online ? 'CONNECTED' : (d.upstream_url ? 'UNREACHABLE' : 'DISCONNECTED');
       document.getElementById('ollamaStatus').textContent = d.upstream_online ? 'UPSTREAM ONLINE' : 'WAITING FOR UPSTREAM';
 
@@ -320,6 +323,10 @@
     document.getElementById('copyActiveBtn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(document.getElementById('cActive').textContent.trim());
       showToast('Active model copied.');
+    });
+    document.getElementById('copyMcpBtn')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText('http://127.0.0.1:8787/mcp');
+      showToast('MCP URL copied: http://127.0.0.1:8787/mcp');
     });
 
     document.getElementById('keepBtn')?.addEventListener('click', async () => {

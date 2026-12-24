@@ -122,6 +122,8 @@ async fn get_status(State(state): State<AppState>) -> Json<Value> {
     Json(json!({
         "ok": true,
         "version": APP_VERSION,
+        "mcp_online": true,
+        "mcp_tools": 6,
         "upstream_url": snap.upstream_url,
         "upstream_online": upstream_online,
         "active": snap.active_model,
@@ -290,6 +292,17 @@ async fn updater_install(State(state): State<AppState>) -> Response {
         Ok(_) => Json(json!({ "ok": false, "error": "Already up to date." })).into_response(),
         Err(e) => (StatusCode::BAD_GATEWAY, Json(json!({"ok": false, "error": e}))).into_response(),
     }
+}
+
+async fn mcp_info() -> Json<Value> {
+    Json(json!({
+        "ok": true,
+        "name": "deotix-mcp",
+        "version": APP_VERSION,
+        "protocol": "2024-11-05",
+        "transport": ["stdio (--mcp)", "http-jsonrpc (POST /mcp)"],
+        "tools_count": 6
+    }))
 }
 
 async fn mcp_http(State(state): State<AppState>, Json(body): Json<Value>) -> Response {
@@ -462,7 +475,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/devices/update", post(update_device))
         .route("/api/updater/check", get(updater_check))
         .route("/api/updater/install", post(updater_install))
-        .route("/mcp", post(mcp_http))
+        .route("/mcp", get(mcp_info).post(mcp_http))
         .route("/v1/*path", any(openai_proxy))
         .route("/*path", get(serve_static))
         .layer(cors)
