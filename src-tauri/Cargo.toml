@@ -1,0 +1,24 @@
+[package]
+name = "deotix"
+version = "26.12.25"
+description = "Deotix Local Gateway, Control Node & BYO-Colab MCP Server"
+authors = ["Narotech Studio"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+axum = "0.7"
+include_dir = "0.7"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

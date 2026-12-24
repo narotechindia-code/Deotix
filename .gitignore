@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+
+# AI Agent Session Logs
+.claude/sessions/
+.codex/sessions/
+
+# Build & Runtime Outputs
+target/
+src-tauri/target/
+dist/
+node_modules/
+*.log
+*.tmp
+deotix_state.json

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" oncontextmenu="return false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Deotix</title>
+  <meta name="description" content="Deotix — Local inference gateway and Bring-Your-Own-Colab MCP control workspace by Narotech Studio." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Deotix | Narotech Studio" />
+  <meta property="og:description" content="Local inference gateway and Bring-Your-Own-Colab MCP workspace." />
+  <meta property="og:image" content="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="bootLoader">
+    <img src="/logo.png" alt="Deotix Logo" width="46" height="46" class="boot-logo" />
+    <div class="boot-bar"></div>
+    <div class="boot-txt">DEOTIX // INITIALIZING LOCAL NODE</div>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="/">
+      <img src="/logo.png" alt="Deotix Logo" width="38" height="38" />
+      <div class="brand-txt">
+        <span class="brand-title">DEOTIX</span>
+        <span>NAROTECH STUDIO</span>
+      </div>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary Navigation">
+      <a class="btn" href="#mcp">MCP Setup</a>
+      <a class="btn" href="#package">Download Package</a>
+      <a class="btn" href="https://github.com/narotechindia-code/Deotix" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <button class="btn" type="button" id="themeBtn" aria-label="Toggle Theme">DARK</button>
+      <a class="btn primary" href="/labs.html">Labs Console</a>
+    </nav>
+    <details class="nav-mobile">
+      <summary aria-label="Open Navigation Menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>MENU</span>
+      </summary>
+      <div class="nav-mobile-panel">
+        <a class="btn" href="#mcp">MCP Setup</a>
+        <a class="btn" href="#package">Download Package</a>
+        <a class="btn" href="https://github.com/narotechindia-code/Deotix" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn primary" href="/labs.html">Labs Console</a>
+      </div>
+    </details>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <div class="kicker">Narotech Studio // Local Gateway &amp; MCP Node</div>
+          <h1>CONNECT YOUR OWN COLAB VIA MCP</h1>
+          <p>Run Deotix locally on your machine, connect your own Google Colab compute via Model Context Protocol, and manage models, context windows, and devices from one unified workspace.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="/labs.html">Open Labs Console</a>
+            <a class="btn" href="#mcp">Connect Colab MCP</a>
+            <a class="btn" href="https://github.com/narotechindia-code/Deotix/releases/latest" target="_blank" rel="noopener noreferrer">Download Release</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="/logo.png" alt="Deotix Mark" width="280" height="280" class="hero-logo-3d" />
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-cell">
+          <span class="stat-lbl">Local Gateway Status</span>
+          <span class="stat-val" id="homeNodeStatus"><span class="live-dot"></span>LOCAL ACTIVE</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-lbl">Upstream Compute</span>
+          <span class="stat-val" id="homeUpstream">BYO-COLAB MCP</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-lbl">OpenAI Endpoint</span>
+          <span class="stat-val val-sm">http://127.0.0.1:8787/v1</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mcp">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Agent-Guided Bring-Your-Own-Colab</span>
+          <h2>MCP CONNECTION WORKFLOW</h2>
+        </div>
+        <a class="btn" href="/labs.html">Configure Upstream in Labs</a>
+      </div>
+      <div class="split-3">
+        <div class="cell">
+          <span class="lbl">Step 01 // Register MCP Server</span>
+          <p class="muted" style="margin-bottom:14px;">Point your AI coding agent to the local Deotix executable with the <code>--mcp</code> flag or use <code>AGENT.md</code> in the project folder.</p>
+          <pre class="code-block">{
+  "mcpServers": {
+    "deotix": {
+      "command": "Deotix.exe",
+      "args": ["--mcp"]
+    }
+  }
+}</pre>
+        </div>
+        <div class="cell">
+          <span class="lbl">Step 02 // Start Your Colab Notebook</span>
+          <p class="muted" style="margin-bottom:14px;">Open <code>colab/Deotix_BYO_Colab.ipynb</code> in your own Google Colab account, start your inference runtime and tunnel, and copy the public tunnel URL.</p>
+          <pre class="code-block">MCP Tools Exposed:
+- deotix_get_status
+- deotix_set_upstream
+- deotix_list_models
+- deotix_switch_model
+- deotix_set_context</pre>
+        </div>
+        <div class="cell">
+          <span class="lbl">Step 03 // Local Unified Gateway</span>
+          <p class="muted" style="margin-bottom:14px;">Once connected, Deotix proxies OpenAI-compatible requests on <code>127.0.0.1:8787/v1</code> and monitors live throughput, context windows, and devices.</p>
+          <a class="btn primary" href="/labs.html">Launch Labs Console</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="package">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Desktop &amp; Local Launcher</span>
+          <h2>DOWNLOAD DEOTIX PACKAGE</h2>
+        </div>
+        <span class="sec-sub" id="pkgVersion">v26.12.25</span>
+      </div>
+      <div class="split-2">
+        <div class="col">
+          <span class="lbl">Windows Installer &amp; Portable Package</span>
+          <p class="muted" style="margin-bottom:18px;">Includes the Deotix desktop workspace, embedded local gateway, MCP server, <code>Deotix.bat</code> launcher, <code>AGENT.md</code>, and <code>README.md</code>.</p>
+          <div class="row-btns">
+            <a class="btn primary" href="https://github.com/narotechindia-code/Deotix/releases/latest/download/Deotix-Setup-x64.exe" target="_blank" rel="noopener noreferrer">Download Installer</a>
+            <a class="btn" href="https://github.com/narotechindia-code/Deotix/releases/latest/download/Deotix-Portable-x64.zip" target="_blank" rel="noopener noreferrer">Portable Archive</a>
+            <button class="btn" type="button" id="checkUpdateHomeBtn">Check for Updates</button>
+          </div>
+        </div>
+        <div class="col">
+          <span class="lbl">Source Repository &amp; Agent Instructions</span>
+          <p class="muted" style="margin-bottom:18px;">Inspect the full source, starter Colab notebook, and agent automation instructions on GitHub.</p>
+          <div class="row-btns">
+            <a class="btn primary" href="https://github.com/narotechindia-code/Deotix" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/narotechindia-code/Deotix/releases" target="_blank" rel="noopener noreferrer">All Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastBanner" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span>Deotix - 2026 - By <a href="https://narotech.in" target="_blank" rel="noopener noreferrer">Narotech Studio</a></span>
+      <a href="mailto:contact@narotech.in">contact@narotech.in</a>
+    </div>
+    <div class="footer-social" aria-label="Narotech Studio Social Links">
+      <a class="social-link" href="https://x.com/Narotech_in" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21l-6.52 7.452L22 22h-6.828l-5.348-6.993L3.7 22H1l6.976-7.973L2 2h7l4.835 6.395L18.244 2Zm-1.196 18h1.894L7.024 3.895H5.002L17.048 20Z"/></svg>
+      </a>
+      <a class="social-link" href="https://discord.gg/v7YbtTWB34" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
+      </a>
+      <a class="social-link" href="https://www.instagram.com/narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      </a>
+      <a class="social-link" href="https://www.threads.com/@narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12a7 7 0 1 0-7 7c2.4 0 4.5-1.1 5.6-2.8"/><path d="M15.5 11.5c0-2.2-1.4-3.5-3.5-3.5-1.8 0-3.1 1-3.3 2.5"/><path d="M8.5 13c0 2 1.5 3.2 3.6 3.2 2.2 0 3.4-1.3 3.4-3.7V9"/></svg>
+      </a>
+      <a class="social-link" href="https://youtube.com/@narotechofc" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      </a>
+      <a class="social-link" href="https://github.com/narotechindia-code" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
