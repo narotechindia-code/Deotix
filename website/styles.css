@@ -160,20 +160,24 @@ body.light .grid-beams {
   .nav-mobile { display: block; }
 }
 
-/* Semantic Buttons & Links (>=44px touch target) */
+/* Semantic Buttons & Links (>=44px touch target, Uniform Architectural Tick) */
 .btn {
   position: relative; overflow: hidden; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 18px; text-decoration: none;
-  font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  border: 1px solid var(--border); background: transparent; color: var(--text);
+  min-height: 44px; padding: 0 22px; text-decoration: none;
+  font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid var(--border); background: var(--bg-alt); color: var(--text);
   cursor: pointer; white-space: nowrap;
-  transition: color .2s ease, border-color .2s ease, transform .1s ease;
+  transition: color .2s ease, border-color .2s ease, transform .12s ease;
 }
 .btn::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--inv-bg); transform: scaleX(0); transform-origin: left;
   transition: transform .22s cubic-bezier(.22,1,.36,1);
+}
+.btn::after {
+  content: ""; position: absolute; right: 4px; bottom: 4px; width: 4px; height: 4px;
+  background: currentColor; opacity: 0.45; pointer-events: none;
 }
 .btn:hover::before { transform: scaleX(1); }
 .btn:hover, .btn:focus-visible { color: var(--inv-text); border-color: var(--border-strong); outline: none; }
@@ -190,30 +194,47 @@ body.light .grid-beams {
 .textarea { min-height: 150px; font-family: 'JetBrains Mono', monospace; font-size: 12px; resize: vertical; }
 .input:focus, .textarea:focus, .select:focus { border-color: var(--border-strong); }
 
-/* Hero & 3D Spinning Logo */
+/* Centered Hero Composition: Logo -> Text Container -> Buttons */
 .hero {
   width: 100%; min-height: calc(100vh - 75px);
   display: flex; flex-direction: column; justify-content: space-between;
   border-bottom: 1px solid var(--border);
 }
 .hero-main {
-  padding: 72px 4vw 56px;
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
-  gap: 48px; align-items: center; width: 100%;
+  flex: 1;
+  padding: 48px 4vw 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 28px; width: 100%;
 }
-@media (max-width: 900px) {
-  .hero-main { grid-template-columns: 1fr; padding: 48px 4vw 36px; gap: 32px; }
+.hero-copy {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  max-width: 780px; width: 100%; margin: 0 auto; padding: 28px 28px;
+  border: 1px solid var(--border); background: rgba(17, 17, 19, 0.72);
 }
-.hero-copy { display: grid; gap: 24px; min-width: 0; }
+body.light .hero-copy { background: rgba(255, 255, 255, 0.85); }
+.hero-copy::before {
+  content: ""; position: absolute; top: -1px; left: -1px; width: 12px; height: 12px;
+  border-top: 2px solid var(--border-strong); border-left: 2px solid var(--border-strong);
+}
+.hero-copy::after {
+  content: ""; position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px;
+  border-right: 2px solid var(--border-strong); border-bottom: 2px solid var(--border-strong);
+}
 .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
-.hero h2, .hero h1 { font-size: clamp(32px, 5.4vw, 68px); font-weight: 700; letter-spacing: 0.03em; line-height: 1.06; overflow-wrap: anywhere; }
-.hero p { font-size: clamp(15px, 1.4vw, 18px); color: var(--muted); line-height: 1.7; max-width: 680px; }
-.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-visual { display: flex; align-items: center; justify-content: center; perspective: 1100px; min-height: 240px; }
+.hero h2, .hero h1 { font-size: clamp(30px, 4.6vw, 58px); font-weight: 700; letter-spacing: 0.04em; line-height: 1.08; overflow-wrap: anywhere; }
+.hero p { font-size: clamp(14px, 1.3vw, 17px); color: var(--muted); line-height: 1.7; max-width: 640px; margin: 0 auto; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+.hero-cta .btn { min-width: 190px; }
+.hero-visual { position: relative; display: flex; align-items: center; justify-content: center; perspective: 1100px; min-height: 220px; width: 100%; }
 .hero-logo-3d {
-  width: clamp(180px, 20vw, 280px); height: clamp(180px, 20vw, 280px); object-fit: contain;
+  width: clamp(150px, 16vw, 210px); height: clamp(150px, 16vw, 210px); object-fit: contain;
   transform-style: preserve-3d; filter: invert(1); mix-blend-mode: screen;
   animation: deotixSpin3d 18s linear infinite; will-change: transform;
+}
+.hero-orbit-halo {
+  position: absolute; width: 250px; height: 250px; border: 1px solid var(--border);
+  border-radius: 50% !important; animation: orbitCW 24s linear infinite; pointer-events: none;
 }
 body.light .hero-logo-3d { filter: none; mix-blend-mode: multiply; }
 @keyframes deotixSpin3d {
@@ -243,9 +264,17 @@ body.light .hero-logo-3d { filter: none; mix-blend-mode: multiply; }
 }
 
 .cell, .col, .stat-cell {
-  padding: 28px 4vw; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  min-width: 0; overflow-wrap: anywhere;
+  position: relative;
+  padding: 28px 3.5vw; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: rgba(17, 17, 19, 0.55); min-width: 0; overflow-wrap: anywhere;
+  transition: background .2s ease, border-color .2s ease;
 }
+body.light .cell, body.light .col, body.light .stat-cell { background: rgba(255, 255, 255, 0.72); }
+.cell::before, .col::before, .stat-cell::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 8px; height: 8px;
+  border-top: 1px solid var(--border-strong); border-left: 1px solid var(--border-strong); opacity: 0.4;
+}
+.cell:hover::before, .col:hover::before, .stat-cell:hover::before { opacity: 1; }
 .cell:last-child, .col:last-child, .stat-cell:last-child { border-right: none; }
 .section { width: 100%; padding: 48px 4vw; border-bottom: 1px solid var(--border); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
